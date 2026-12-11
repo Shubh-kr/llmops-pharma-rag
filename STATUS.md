@@ -45,7 +45,10 @@ idempotent; the same tests pass on the local container and on Supabase.
 
 - **Owner labels have no NDA number:** openFDA's `openfda` block is absent, so
   `application_number` is empty in the snapshot. Add NDA numbers to `drugs.toml` if citations need
-  them. (Step 4 or Phase 2)
+  them. (Phase 2)
+
+- **Real token counts:** chunks are sized in words (max 250). Confirm with the bge-small
+  tokenizer that every chunk plus its heading fits in 512 tokens. (Step 6)
 
 ## Decisions
 
