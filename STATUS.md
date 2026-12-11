@@ -45,9 +45,6 @@ idempotent; the same tests pass on the local container and on Supabase.
 - **Bulleted summaries at section start:** e.g. Wegovy section 5 opens with '• Acute Pancreatitis :'
   bullets before the full text. Check whether this is the Highlights summary repeated. (Step 4)
 - **Tables:** dose schedules live in `*_table` HTML fields; convert to text rows. (Step 4)
-- **Duplicate fields:** top-level sections already contain subsection fields (e.g. section 12
-  contains 12.1-12.3). Index top-level only. (Step 4)
-- **Medication Guide / Instructions for Use:** probably excluded for now. (Step 4)
 
 ## Decisions
 
@@ -61,5 +58,6 @@ idempotent; the same tests pass on the local container and on Supabase.
 | 2026-12-11 | Separate cloud environment `llmops-pharma-rag` for openFDA and Hugging Face access |
 | 2026-12-11 | Teaching mode: one step at a time, explained, with a pause after each |
 | 2026-12-11 | Labels chosen by a pinned list (`data/drugs.toml`, 9 set_ids) verified on every fetch, not by automatic selection: openFDA's `openfda` block is missing on most owners' current labels, so openfda.* searches return repackager copies |
+| 2026-12-11 | Index 11 top-level sections only (1-8, 10, 12 and the boxed warning); subsection fields skipped as duplicates. Left out: Description, Nonclinical Toxicology, Clinical Studies, How Supplied, Patient Counseling, Medication Guide, Instructions for Use |
 | 2026-12-11 | Snapshot gzip header carries no file name or timestamp, so bytes depend only on content (found by a failing test) |
 | 2026-12-11 | Indexed: Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound, Trulicity, Victoza, Saxenda, Teva liraglutide (de-dup test). Excluded: repackager copies, other generics, Xultophy |
