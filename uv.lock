@@ -304,6 +304,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
+    { name = "psycopg", extra = ["binary"] },
 ]
 
 [package.dev-dependencies]
@@ -314,11 +315,13 @@ dev = [
 ]
 smoke = [
     { name = "anthropic" },
-    { name = "psycopg", extra = ["binary"] },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "httpx", specifier = ">=0.28" }]
+requires-dist = [
+    { name = "httpx", specifier = ">=0.28" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.3" },
+]
 
 [package.metadata.requires-dev]
 dev = [
@@ -326,10 +329,7 @@ dev = [
     { name = "pytest", specifier = ">=9.2" },
     { name = "ruff", specifier = ">=0.17.7" },
 ]
-smoke = [
-    { name = "anthropic", specifier = ">=2.20" },
-    { name = "psycopg", extras = ["binary"], specifier = ">=3.3" },
-]
+smoke = [{ name = "anthropic", specifier = ">=2.20" }]
 
 [[package]]
 name = "nodeenv"

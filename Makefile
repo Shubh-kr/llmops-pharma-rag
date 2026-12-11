@@ -1,4 +1,4 @@
-.PHONY: install lint fmt test smoke fetch gitleaks check clean
+.PHONY: install lint fmt test smoke fetch migrate gitleaks check clean
 
 install:  ## Install all dependency groups and the git hooks
 	uv sync --all-groups
@@ -20,6 +20,9 @@ smoke:    ## Live connectivity check: Claude API + Supabase (needs .env)
 
 fetch:    ## Download and verify the pinned FDA labels into data/labels/
 	uv run python -m llmops_pharma_rag.ingest.openfda
+
+migrate:  ## Apply pending SQL migrations to Supabase (owner URL SUPABASE_DB_URL_ADMIN in .env)
+	uv run --env-file .env python scripts/migrate.py
 
 gitleaks: ## Scan the full git history for secrets (needs the gitleaks binary)
 	gitleaks git --redact --verbose
