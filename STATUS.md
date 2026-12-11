@@ -39,7 +39,7 @@ idempotent; the same tests pass on the local container and on Supabase.
   - [x] 5a. Design; Supabase checked: Postgres 17.12, pgvector 0.8.2 in schema `extensions`
   - [x] 5b. Migration `supabase/migrations/0001_init.sql` and runner `scripts/migrate.py`
   - [x] 5c. Applied and tested on local Postgres 16; 9 database tests, also run in CI on
-        pgvector/pgvector:pg17 (Supabase's versions)
+        pgvector/pgvector:0.8.2-pg17 (Supabase's versions)
   - [ ] 5d. Owner applies to Supabase; create `rag_writer` login; live check as `rag_reader`
 - [ ] 6. Embed (bge-small) and load, idempotent
 - [ ] 7. Search CLI: `make search q="..." mode=hybrid|vector|keyword`

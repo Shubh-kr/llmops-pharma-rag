@@ -34,12 +34,12 @@ jobs:
         run: uv run pytest
 
   db-tests:
-    # Same Postgres and pgvector major versions as Supabase. A throwaway container, so the
+    # Same Postgres and pgvector versions as Supabase. A throwaway container, so the
     # password below is not a secret.
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: pgvector/pgvector:pg17
+        image: pgvector/pgvector:0.8.2-pg17  # match Supabase: Postgres 17, pgvector 0.8.2
         env:
           POSTGRES_PASSWORD: ci-only
           POSTGRES_DB: ragtest

@@ -49,7 +49,7 @@ Lambda built with Terraform. Approved plan: "MLOps rebirth: LLMOps build plan"
 - Python >= 3.12, uv, ruff (line length 100), pytest, pre-commit.
 - Models pinned in `src/llmops_pharma_rag/config.py`: answer and judge `claude-haiku-5-5`.
 - Embeddings: BAAI bge-small-en-v1.5 via fastembed (384 dimensions), run locally.
-- Postgres + pgvector: Supabase (Mumbai) in production, `pgvector/pgvector:pg17` in CI.
+- Postgres + pgvector: Supabase (Mumbai) in production, `pgvector/pgvector:0.8.2-pg17` in CI.
 - AWS region ap-south-1. AWS auth: IAM Identity Center locally, GitHub OIDC in CI. No access keys.
 
 ## Commands
