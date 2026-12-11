@@ -179,10 +179,14 @@ def trim(raw: dict[str, Any], spec: LabelSpec) -> dict[str, Any]:
 
 
 def save_snapshot(records: list[dict[str, Any]], path: Path = SNAPSHOT_FILE) -> None:
-    """Write one JSON object per line, gzipped. Fixed order and mtime so the bytes are stable."""
+    """Write one JSON object per line, gzipped. Sorted keys, no timestamp and no file name in the
+    gzip header, so the same records always produce the same bytes."""
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = [json.dumps(r, sort_keys=True, ensure_ascii=False) for r in records]
-    with path.open("wb") as raw_file, gzip.GzipFile(fileobj=raw_file, mode="wb", mtime=0) as gz:
+    with (
+        path.open("wb") as raw_file,
+        gzip.GzipFile(filename="", fileobj=raw_file, mode="wb", mtime=0) as gz,
+    ):
         gz.write(("\n".join(lines) + "\n").encode("utf-8"))
 
 
