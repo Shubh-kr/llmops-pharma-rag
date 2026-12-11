@@ -1,4 +1,4 @@
-.PHONY: install lint fmt test smoke fetch migrate gitleaks check clean
+.PHONY: install lint fmt test smoke fetch migrate check-roles gitleaks check clean
 
 install:  ## Install all dependency groups and the git hooks
 	uv sync --all-groups
@@ -23,6 +23,9 @@ fetch:    ## Download and verify the pinned FDA labels into data/labels/
 
 migrate:  ## Apply pending SQL migrations to Supabase (owner URL SUPABASE_DB_URL_ADMIN in .env)
 	uv run --env-file .env python scripts/migrate.py
+
+check-roles: ## Live check of rag_reader / rag_writer permissions on Supabase (needs .env)
+	uv run --env-file .env python scripts/check_roles.py
 
 gitleaks: ## Scan the full git history for secrets (needs the gitleaks binary)
 	gitleaks git --redact --verbose

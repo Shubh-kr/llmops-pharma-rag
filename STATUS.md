@@ -40,7 +40,9 @@ idempotent; the same tests pass on the local container and on Supabase.
   - [x] 5b. Migration `supabase/migrations/0001_init.sql` and runner `scripts/migrate.py`
   - [x] 5c. Applied and tested on local Postgres 16; 9 database tests, also run in CI on
         pgvector/pgvector:0.8.2-pg17 (Supabase's versions)
-  - [ ] 5d. Owner applies to Supabase; create `rag_writer` login; live check as `rag_reader`
+  - [ ] 5d. Owner applies to Supabase (`make migrate`), gives `rag_writer` a login, adds
+        `SUPABASE_DB_URL_INGEST` to .env and GitHub secrets, runs `make check-roles`
+        (script written and tested on the sandbox database: 8 of 8, and catches swapped URLs)
 - [ ] 6. Embed (bge-small) and load, idempotent
 - [ ] 7. Search CLI: `make search q="..." mode=hybrid|vector|keyword`
 - [ ] 8. Golden set (owner reviews) and retrieval eval report
