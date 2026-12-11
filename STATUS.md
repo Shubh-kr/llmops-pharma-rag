@@ -3,7 +3,7 @@
 Source of truth for progress. The roadmap page
 (https://claude.ai/artifact/CZcQnThAcJGmFxd825uHM4) is updated from this file after every step.
 
-**Current: Phase 1 (data and retrieval), step 4 of 9 next.** Updated 2026-12-11.
+**Current: Phase 1 (data and retrieval), step 4 of 9 in progress.** Updated 2026-12-11.
 
 ## Phases
 
@@ -30,7 +30,11 @@ idempotent; the same tests pass on the local container and on Supabase.
   - [x] 3b. Fetch code `ingest/openfda.py` with ownership checks
   - [x] 3c. Run it, inspect snapshot `data/labels/labels.jsonl.gz`
   - [x] 3d. Unit tests (23 offline tests; mutation-checked the NDC guard)
-- [ ] 4. Chunk by section: tables to text, skip duplicate subsection fields
+- [ ] 4. Chunk by section (in progress)
+  - [x] 4a. Look at the data: Highlights summaries, dosage tables
+  - [ ] 4b. Chunking code `ingest/chunk.py`
+  - [ ] 4c. Run it, inspect chunks
+  - [ ] 4d. Unit tests
 - [ ] 5. Schema: migration, indexes, `hybrid_search()`, `rag_reader` / `rag_writer` grants
 - [ ] 6. Embed (bge-small) and load, idempotent
 - [ ] 7. Search CLI: `make search q="..." mode=hybrid|vector|keyword`
@@ -42,9 +46,6 @@ idempotent; the same tests pass on the local container and on Supabase.
 - **Owner labels have no NDA number:** openFDA's `openfda` block is absent, so
   `application_number` is empty in the snapshot. Add NDA numbers to `drugs.toml` if citations need
   them. (Step 4 or Phase 2)
-- **Bulleted summaries at section start:** e.g. Wegovy section 5 opens with '• Acute Pancreatitis :'
-  bullets before the full text. Check whether this is the Highlights summary repeated. (Step 4)
-- **Tables:** dose schedules live in `*_table` HTML fields; convert to text rows. (Step 4)
 
 ## Decisions
 
@@ -59,5 +60,8 @@ idempotent; the same tests pass on the local container and on Supabase.
 | 2026-12-11 | Teaching mode: one step at a time, explained, with a pause after each |
 | 2026-12-11 | Labels chosen by a pinned list (`data/drugs.toml`, 9 set_ids) verified on every fetch, not by automatic selection: openFDA's `openfda` block is missing on most owners' current labels, so openfda.* searches return repackager copies |
 | 2026-12-11 | Index 11 top-level sections only (1-8, 10, 12 and the boxed warning); subsection fields skipped as duplicates. Left out: Description, Nonclinical Toxicology, Clinical Studies, How Supplied, Patient Counseling, Medication Guide, Instructions for Use |
+| 2026-12-11 | Highlights summaries (the bullets that open sections 2, 5, 6, 7, 8 in every label; 8% of text) become separate chunks tagged `highlights`, not dropped or mixed into the full text |
+| 2026-12-11 | Tables become their own chunks: merged cells filled in, a context line first, long tables split by rows with the header repeated. Needed because dose escalation steps exist only in tables |
+| 2026-12-11 | Wegovy `form` is "injection, tablet": the current label also covers once-daily WEGOVY tablets |
 | 2026-12-11 | Snapshot gzip header carries no file name or timestamp, so bytes depend only on content (found by a failing test) |
 | 2026-12-11 | Indexed: Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound, Trulicity, Victoza, Saxenda, Teva liraglutide (de-dup test). Excluded: repackager copies, other generics, Xultophy |

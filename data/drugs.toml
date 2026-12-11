@@ -24,12 +24,13 @@ reviewed_date = "2026-06-01"
 [[label]]
 brand = "Wegovy"
 generic = "semaglutide"
-form = "injection"
+form = "injection, tablet"
 set_id = "ee06186f-2aa3-4990-a760-757579d8f77b"
 labeler = "0169"
 owner = "Novo Nordisk"
 reviewed_version = 19
 reviewed_date = "2026-06-18"
+note = "Covers WEGOVY injection (once weekly) and WEGOVY tablets (once daily); see dosage Table 2."
 
 [[label]]
 brand = "Rybelsus"
