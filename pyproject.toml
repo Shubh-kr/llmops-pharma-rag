@@ -34,3 +34,4 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = ["db: needs a local Postgres with pgvector; set DATABASE_URL"]

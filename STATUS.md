@@ -38,7 +38,8 @@ idempotent; the same tests pass on the local container and on Supabase.
 - [ ] 5. Schema (in progress)
   - [x] 5a. Design; Supabase checked: Postgres 17.12, pgvector 0.8.2 in schema `extensions`
   - [x] 5b. Migration `supabase/migrations/0001_init.sql` and runner `scripts/migrate.py`
-  - [ ] 5c. Apply and test on a local Postgres
+  - [x] 5c. Applied and tested on local Postgres 16; 9 database tests, also run in CI on
+        pgvector/pgvector:pg17 (Supabase's versions)
   - [ ] 5d. Owner applies to Supabase; create `rag_writer` login; live check as `rag_reader`
 - [ ] 6. Embed (bge-small) and load, idempotent
 - [ ] 7. Search CLI: `make search q="..." mode=hybrid|vector|keyword`
@@ -51,6 +52,8 @@ idempotent; the same tests pass on the local container and on Supabase.
   `application_number` is empty in the snapshot. Add NDA numbers to `drugs.toml` if citations need
   them. (Phase 2)
 
+- **Keyword match mode:** 'all' needs every word in stemmed form, so 'dose' misses a chunk that
+  says 'dosage' (shown in 5c). Compare 'all' and 'any' on the golden questions. (Step 7)
 - **Real token counts:** chunks are sized in words (max 250). Confirm with the bge-small
   tokenizer that every chunk plus its heading fits in 512 tokens. (Step 6)
 

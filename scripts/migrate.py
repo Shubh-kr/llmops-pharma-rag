@@ -45,13 +45,14 @@ def main() -> int:
         help="environment variable holding the owner connection URL",
     )
     parser.add_argument("--dry-run", action="store_true", help="list pending files, apply none")
+    parser.add_argument("--dir", type=Path, default=MIGRATIONS_DIR, help="migrations folder")
     args = parser.parse_args()
 
     url = os.getenv(args.url_env)
     if not url:
         print(f"error: environment variable {args.url_env} is not set", file=sys.stderr)
         return 1
-    files = sorted(MIGRATIONS_DIR.glob("*.sql"))
+    files = sorted(args.dir.glob("*.sql"))
 
     # autocommit: each `with conn.transaction()` below is then a real, separate transaction.
     with psycopg.connect(url, connect_timeout=15, autocommit=True) as conn:
