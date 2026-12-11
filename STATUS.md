@@ -3,7 +3,7 @@
 Source of truth for progress. The roadmap page
 (https://claude.ai/artifact/CZcQnThAcJGmFxd825uHM4) is updated from this file after every step.
 
-**Current: Phase 1 (data and retrieval), step 3 of 9 in progress (3a done).** Updated 2026-12-11.
+**Current: Phase 1 (data and retrieval), step 3 of 9 in progress (3a, 3b done).** Updated 2026-12-11.
 
 ## Phases
 
@@ -27,7 +27,7 @@ idempotent; the same tests pass on the local container and on Supabase.
 - [x] 2. CLAUDE.md, STATUS.md, roadmap page synced from STATUS.md
 - [ ] 3. Fetch labels from openFDA (in progress)
   - [x] 3a. Exploration and pinned list `data/drugs.toml` (9 labels)
-  - [ ] 3b. Fetch code `ingest/openfda.py` with ownership checks
+  - [x] 3b. Fetch code `ingest/openfda.py` with ownership checks
   - [ ] 3c. Run it, inspect snapshot `data/labels/labels.jsonl.gz`
   - [ ] 3d. Unit tests
 - [ ] 4. Chunk by section: tables to text, skip duplicate subsection fields

@@ -1,4 +1,4 @@
-.PHONY: install lint fmt test smoke gitleaks check clean
+.PHONY: install lint fmt test smoke fetch gitleaks check clean
 
 install:  ## Install all dependency groups and the git hooks
 	uv sync --all-groups
@@ -17,6 +17,9 @@ test:     ## Unit tests (offline, no secrets needed)
 
 smoke:    ## Live connectivity check: Claude API + Supabase (needs .env)
 	uv run --group smoke --env-file .env python scripts/smoke_external.py --require
+
+fetch:    ## Download and verify the pinned FDA labels into data/labels/
+	uv run python -m llmops_pharma_rag.ingest.openfda
 
 gitleaks: ## Scan the full git history for secrets (needs the gitleaks binary)
 	gitleaks git --redact --verbose
