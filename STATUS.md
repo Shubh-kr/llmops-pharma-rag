@@ -3,7 +3,7 @@
 Source of truth for progress. The roadmap page
 (https://claude.ai/artifact/CZcQnThAcJGmFxd825uHM4) is updated from this file after every step.
 
-**Current: Phase 1 (data and retrieval), step 2 of 9.** Updated 2026-12-11.
+**Current: Phase 1 (data and retrieval), step 3 of 9 next.** Updated 2026-12-11.
 
 ## Phases
 
@@ -24,7 +24,7 @@ idempotent; the same tests pass on the local container and on Supabase.
 
 - [x] 1. Network access: environment `llmops-pharma-rag` allows api.fda.gov and huggingface.co;
       first label fetched and inspected
-- [ ] 2. CLAUDE.md, STATUS.md, roadmap page synced from STATUS.md (in progress)
+- [x] 2. CLAUDE.md, STATUS.md, roadmap page synced from STATUS.md
 - [ ] 3. Fetch labels from openFDA: label-ownership rule, snapshot `data/labels/labels.jsonl.gz`
 - [ ] 4. Chunk by section: tables to text, skip duplicate subsection fields
 - [ ] 5. Schema: migration, indexes, `hybrid_search()`, `rag_reader` / `rag_writer` grants
