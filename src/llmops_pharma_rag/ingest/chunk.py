@@ -137,7 +137,8 @@ def windows(text: str, max_words: int = MAX_WORDS, overlap: int = OVERLAP_WORDS)
             carry: list[str] = []  # last sentences, up to `overlap` words, start the next window
             while current and len(" ".join([current[-1], *carry]).split()) <= overlap:
                 carry.insert(0, current.pop())
-            current = carry
+            # Keep the overlap only if it still leaves room for the next sentence.
+            current = carry if len(" ".join([*carry, s]).split()) <= max_words else []
         current.append(s)
     if current:
         out.append(" ".join(current))

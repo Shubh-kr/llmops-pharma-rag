@@ -3,7 +3,7 @@
 Source of truth for progress. The roadmap page
 (https://claude.ai/artifact/CZcQnThAcJGmFxd825uHM4) is updated from this file after every step.
 
-**Current: Phase 1 (data and retrieval), step 4 of 9 in progress.** Updated 2026-12-11.
+**Current: Phase 1 (data and retrieval), step 5 of 9 next.** Updated 2026-12-11.
 
 ## Phases
 
@@ -30,11 +30,11 @@ idempotent; the same tests pass on the local container and on Supabase.
   - [x] 3b. Fetch code `ingest/openfda.py` with ownership checks
   - [x] 3c. Run it, inspect snapshot `data/labels/labels.jsonl.gz`
   - [x] 3d. Unit tests (23 offline tests; mutation-checked the NDC guard)
-- [ ] 4. Chunk by section (in progress)
+- [x] 4. Chunk by section: 547 chunks (457 text, 45 highlights, 45 tables), 14-250 words
   - [x] 4a. Look at the data: Highlights summaries, dosage tables
   - [x] 4b. Chunking code `ingest/chunk.py`
-  - [ ] 4c. Run it, inspect chunks
-  - [ ] 4d. Unit tests
+  - [x] 4c. Run it, inspect chunks (found a window over the 250-word limit)
+  - [x] 4d. Unit tests, test-first fix of the window-size bug (41 tests total)
 - [ ] 5. Schema: migration, indexes, `hybrid_search()`, `rag_reader` / `rag_writer` grants
 - [ ] 6. Embed (bge-small) and load, idempotent
 - [ ] 7. Search CLI: `make search q="..." mode=hybrid|vector|keyword`
@@ -63,5 +63,6 @@ idempotent; the same tests pass on the local container and on Supabase.
 | 2026-12-11 | Highlights summaries (the bullets that open sections 2, 5, 6, 7, 8 in every label; 8% of text) become separate chunks tagged `highlights`, not dropped or mixed into the full text |
 | 2026-12-11 | Tables become their own chunks: merged cells filled in, a context line first, long tables split by rows with the header repeated. Needed because dose escalation steps exist only in tables |
 | 2026-12-11 | Wegovy `form` is "injection, tablet": the current label also covers once-daily WEGOVY tablets |
+| 2026-12-11 | Chunks: ~250 words max with ~40 words of overlap, cut at sentence ends; a context heading (drug, section, subsection) is stored with each chunk and prepended for embedding; ids are hashes of label version and position |
 | 2026-12-11 | Snapshot gzip header carries no file name or timestamp, so bytes depend only on content (found by a failing test) |
 | 2026-12-11 | Indexed: Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound, Trulicity, Victoza, Saxenda, Teva liraglutide (de-dup test). Excluded: repackager copies, other generics, Xultophy |
