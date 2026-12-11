@@ -3,7 +3,7 @@
 # GitHub login; it does not touch any existing clone.
 #
 #   pip install git-filter-repo
-#   curl -fsSL https://raw.githubusercontent.com/Shubh-kr/MLOps/claude/nice-planck-m2j1jh/scripts/publish-rewrite.sh -o publish-rewrite.sh
+#   curl -fsSL https://raw.githubusercontent.com/Shubh-kr/llmops-pharma-rag/claude/nice-planck-m2j1jh/scripts/publish-rewrite.sh -o publish-rewrite.sh
 #   bash publish-rewrite.sh
 #
 # What it does:
@@ -16,7 +16,7 @@
 #      and the skeleton branch with --force-with-lease on the exact commits it cloned.
 set -euo pipefail
 
-REPO_URL=${REPO_URL:-https://github.com/Shubh-kr/MLOps.git}
+REPO_URL=${REPO_URL:-https://github.com/Shubh-kr/llmops-pharma-rag.git}
 BRANCH=${BRANCH:-claude/nice-planck-m2j1jh}
 LEGACY_SOURCE=21ed6f9967d5736048528ad08684595710c32673
 

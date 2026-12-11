@@ -3,8 +3,8 @@
 # from every commit, then tag the cleaned 2022 code as v0-2022-lightning.
 #
 # Run it on a FRESH mirror clone, never on your working copy:
-#   git clone --mirror https://github.com/Shubh-kr/MLOps.git /tmp/mlops-rewrite.git
-#   scripts/rewrite-history.sh /tmp/mlops-rewrite.git
+#   git clone --mirror https://github.com/Shubh-kr/llmops-pharma-rag.git /tmp/llmops-rewrite.git
+#   scripts/rewrite-history.sh /tmp/llmops-rewrite.git
 # Then inspect the result before any push (see docs/phase0-history-rewrite.md).
 #
 # Needs git-filter-repo (pip install git-filter-repo).
