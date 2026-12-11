@@ -1,0 +1,65 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Tooling caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- Secrets: never commit. .env.example holds names only ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- ML / experiment artifacts (what bloated the 2022 history) ---
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bin
+models/
+wandb/
+mlruns/
+lightning_logs/
+logs/
+*tfevents*
+
+# --- Data and caches ---
+data/raw/
+data/interim/
+.cache/
+fastembed_cache/
+local_cache/
+evals/.cache/
+
+# --- Terraform ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl.bak
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

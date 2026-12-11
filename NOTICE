@@ -1,0 +1,7 @@
+llmops-pharma-rag
+
+Drug label data is obtained from openFDA (https://open.fda.gov), a service of the
+U.S. Food and Drug Administration. openFDA data is released under CC0 1.0
+(https://open.fda.gov/license/). This project is not affiliated with or endorsed
+by the FDA. Data is provided as is, without warranty of any kind, and nothing in
+this project is medical advice.

@@ -1,0 +1,28 @@
+name: smoke (live services)
+
+# Calls the real Claude API (a few hundred tokens, well under a cent) and Supabase.
+# Manual only, so it never spends credits on its own.
+on:
+  workflow_dispatch:
+    inputs:
+      require:
+        description: "Fail if a secret is missing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Install
+        run: uv sync --locked --group smoke
+      - name: Live connectivity check
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: uv run python scripts/smoke_external.py ${{ inputs.require && '--require' || '' }}
