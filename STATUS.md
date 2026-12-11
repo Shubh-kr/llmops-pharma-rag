@@ -32,7 +32,7 @@ idempotent; the same tests pass on the local container and on Supabase.
   - [x] 3d. Unit tests (23 offline tests; mutation-checked the NDC guard)
 - [ ] 4. Chunk by section (in progress)
   - [x] 4a. Look at the data: Highlights summaries, dosage tables
-  - [ ] 4b. Chunking code `ingest/chunk.py`
+  - [x] 4b. Chunking code `ingest/chunk.py`
   - [ ] 4c. Run it, inspect chunks
   - [ ] 4d. Unit tests
 - [ ] 5. Schema: migration, indexes, `hybrid_search()`, `rag_reader` / `rag_writer` grants
