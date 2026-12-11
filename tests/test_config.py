@@ -22,3 +22,15 @@ def test_defaults(monkeypatch):
 def test_empty_secret_is_none(monkeypatch):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     assert Settings.from_env().anthropic_api_key is None
+
+
+def test_redact_hides_urls_and_passwords():
+    from llmops_pharma_rag.config import redact
+
+    url = "popostgresql://postgres.ref:Se%21cret%40123@host.example:5432/postgres?sslmode=require"
+    msg = f'invalid connection option "{url}"'
+    out = redact(msg, url)
+    assert "Se%21cret%40123" not in out and "Se!cret@123" not in out
+    assert "***" in out
+    other = redact("failed: postgresql://u:p@h/db password=hunter2")
+    assert "hunter2" not in other and "u:p@h" not in other

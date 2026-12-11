@@ -18,6 +18,8 @@ from collections.abc import Callable
 import psycopg
 from psycopg import errors
 
+from llmops_pharma_rag.config import redact
+
 ZERO_ISH = "[" + ",".join(["0.1"] * 384) + "]"  # any valid 384-number vector
 results: list[bool] = []
 
@@ -106,8 +108,8 @@ def main() -> int:
             continue
         try:
             check(url)
-        except psycopg.OperationalError as e:  # cannot connect: wrong password, host, etc.
-            report(False, f"{name}: could not connect ({type(e).__name__}); check {env}")
+        except (psycopg.OperationalError, psycopg.ProgrammingError) as e:  # bad URL or login
+            report(False, f"{name}: could not connect: {redact(str(e), url)}; check {env}")
 
     if not results:
         print("nothing checked")

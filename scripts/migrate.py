@@ -21,6 +21,8 @@ from pathlib import Path
 
 import psycopg
 
+from llmops_pharma_rag.config import redact
+
 MIGRATIONS_DIR = Path("supabase/migrations")
 
 BOOKKEEPING = """
@@ -55,7 +57,14 @@ def main() -> int:
     files = sorted(args.dir.glob("*.sql"))
 
     # autocommit: each `with conn.transaction()` below is then a real, separate transaction.
-    with psycopg.connect(url, connect_timeout=15, autocommit=True) as conn:
+    try:
+        conn = psycopg.connect(url, connect_timeout=15, autocommit=True)
+    except psycopg.Error as e:  # the message can contain the URL, password included
+        print(
+            f"error: could not connect ({type(e).__name__}): {redact(str(e), url)}", file=sys.stderr
+        )
+        return 1
+    with conn:
         conn.execute(BOOKKEEPING)
         rows = conn.execute("select filename, sha256 from rag.schema_migrations").fetchall()
         applied = dict(rows)
