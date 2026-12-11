@@ -1,0 +1,104 @@
+# The FDA labels this project indexes: one entry per label, reviewed by a person.
+#
+# Why a pinned list: openFDA's `openfda` block (brand, manufacturer, NDA) is missing on most of
+# the drug owners' current labels, so searching by openfda.generic_name returns mostly repackager
+# copies. We pin each label by set_id (stable across versions) and `make fetch` verifies it on
+# every run: the owner's NDC labeler code must appear in the label text and the brand name must
+# appear in the label. If a check fails, fetching stops. Use `make discover` to review candidates
+# when refreshing this list. Decision recorded in STATUS.md (2026-12-11).
+#
+# labeler: the first segment of the NDC. 0169 = Novo Nordisk, 0002 = Eli Lilly, 0480 = Teva.
+# reviewed_version / reviewed_date: what was checked on review day, for reference only;
+# fetch always takes the current version of the set_id and records the version it got.
+
+[[label]]
+brand = "Ozempic"
+generic = "semaglutide"
+form = "injection"
+set_id = "adec4fd2-6858-4c99-91d4-531f5f2a2d79"
+labeler = "0169"
+owner = "Novo Nordisk"
+reviewed_version = 20
+reviewed_date = "2026-06-01"
+
+[[label]]
+brand = "Wegovy"
+generic = "semaglutide"
+form = "injection"
+set_id = "ee06186f-2aa3-4990-a760-757579d8f77b"
+labeler = "0169"
+owner = "Novo Nordisk"
+reviewed_version = 19
+reviewed_date = "2026-06-18"
+
+[[label]]
+brand = "Rybelsus"
+generic = "semaglutide"
+form = "tablet"
+set_id = "27f15fac-7d98-4114-a2ec-92494a91da98"
+labeler = "0169"
+owner = "Novo Nordisk"
+reviewed_version = 14
+reviewed_date = "2026-01-30"
+note = "Indications read 'RYBELSUS and OZEMPIC tablets'; openFDA lists the brand as OZEMPIC."
+
+[[label]]
+brand = "Mounjaro"
+generic = "tirzepatide"
+form = "injection"
+set_id = "d2d7da5d-ad07-4228-955f-cf7e355c8cc0"
+labeler = "0002"
+owner = "Eli Lilly"
+reviewed_version = 40
+reviewed_date = "2026-08-27"
+
+[[label]]
+brand = "Zepbound"
+generic = "tirzepatide"
+form = "injection"
+set_id = "487cd7e7-434c-4925-99fa-aa80b1cc776b"
+labeler = "0002"
+owner = "Eli Lilly"
+reviewed_version = 40
+reviewed_date = "2026-08-28"
+
+[[label]]
+brand = "Trulicity"
+generic = "dulaglutide"
+form = "injection"
+set_id = "463050bd-2b1c-40f5-b3c3-0a04bb433309"
+labeler = "0002"
+owner = "Eli Lilly"
+reviewed_version = 62
+reviewed_date = "2026-06-16"
+
+[[label]]
+brand = "Victoza"
+generic = "liraglutide"
+form = "injection"
+set_id = "5a9ef4ea-c76a-4d34-a604-27c5b505f5a4"
+labeler = "0169"
+owner = "Novo Nordisk"
+reviewed_version = 31
+reviewed_date = "2025-10-14"
+
+[[label]]
+brand = "Saxenda"
+generic = "liraglutide"
+form = "injection"
+set_id = "3946d389-0926-4f77-a708-0acb8153b143"
+labeler = "0169"
+owner = "Novo Nordisk"
+reviewed_version = 22
+reviewed_date = "2026-02-25"
+
+[[label]]
+brand = "Liraglutide"
+generic = "liraglutide"
+form = "injection"
+set_id = "14bf9812-14ee-46ce-93b1-686e4906cbbc"
+labeler = "0480"
+owner = "Teva"
+reviewed_version = 3
+reviewed_date = "2026-01-30"
+note = "Generic under Victoza's NDA022341: near-identical text, kept as the de-duplication test."

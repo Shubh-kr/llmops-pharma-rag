@@ -3,7 +3,7 @@
 Source of truth for progress. The roadmap page
 (https://claude.ai/artifact/CZcQnThAcJGmFxd825uHM4) is updated from this file after every step.
 
-**Current: Phase 1 (data and retrieval), step 3 of 9 next.** Updated 2026-12-11.
+**Current: Phase 1 (data and retrieval), step 3 of 9 in progress (3a done).** Updated 2026-12-11.
 
 ## Phases
 
@@ -25,7 +25,11 @@ idempotent; the same tests pass on the local container and on Supabase.
 - [x] 1. Network access: environment `llmops-pharma-rag` allows api.fda.gov and huggingface.co;
       first label fetched and inspected
 - [x] 2. CLAUDE.md, STATUS.md, roadmap page synced from STATUS.md
-- [ ] 3. Fetch labels from openFDA: label-ownership rule, snapshot `data/labels/labels.jsonl.gz`
+- [ ] 3. Fetch labels from openFDA (in progress)
+  - [x] 3a. Exploration and pinned list `data/drugs.toml` (9 labels)
+  - [ ] 3b. Fetch code `ingest/openfda.py` with ownership checks
+  - [ ] 3c. Run it, inspect snapshot `data/labels/labels.jsonl.gz`
+  - [ ] 3d. Unit tests
 - [ ] 4. Chunk by section: tables to text, skip duplicate subsection fields
 - [ ] 5. Schema: migration, indexes, `hybrid_search()`, `rag_reader` / `rag_writer` grants
 - [ ] 6. Embed (bge-small) and load, idempotent
@@ -35,8 +39,6 @@ idempotent; the same tests pass on the local container and on Supabase.
 
 ## Open questions
 
-- **Wegovy owner label:** openFDA's only Wegovy match is a repackager copy (A-S Medication
-  Solutions, NDA215256, effective 2024-04-23). Check search by NDA; decide the fallback. (Step 3)
 - **Tables:** dose schedules live in `*_table` HTML fields; convert to text rows. (Step 4)
 - **Duplicate fields:** top-level sections already contain subsection fields (e.g. section 12
   contains 12.1-12.3). Index top-level only. (Step 4)
@@ -53,3 +55,5 @@ idempotent; the same tests pass on the local container and on Supabase.
 | 2026-12-11 | One generic liraglutide label included as a de-duplication test |
 | 2026-12-11 | Separate cloud environment `llmops-pharma-rag` for openFDA and Hugging Face access |
 | 2026-12-11 | Teaching mode: one step at a time, explained, with a pause after each |
+| 2026-12-11 | Labels chosen by a pinned list (`data/drugs.toml`, 9 set_ids) verified on every fetch, not by automatic selection: openFDA's `openfda` block is missing on most owners' current labels, so openfda.* searches return repackager copies |
+| 2026-12-11 | Indexed: Ozempic, Wegovy, Rybelsus, Mounjaro, Zepbound, Trulicity, Victoza, Saxenda, Teva liraglutide (de-dup test). Excluded: repackager copies, other generics, Xultophy |
