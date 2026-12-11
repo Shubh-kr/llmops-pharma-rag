@@ -3,7 +3,7 @@
 Source of truth for progress. The roadmap page
 (https://claude.ai/artifact/CZcQnThAcJGmFxd825uHM4) is updated from this file after every step.
 
-**Current: Phase 1 (data and retrieval), step 3 of 9 in progress (3a, 3b done).** Updated 2026-12-11.
+**Current: Phase 1 (data and retrieval), step 3 of 9 in progress (3a-3c done).** Updated 2026-12-11.
 
 ## Phases
 
@@ -28,7 +28,7 @@ idempotent; the same tests pass on the local container and on Supabase.
 - [ ] 3. Fetch labels from openFDA (in progress)
   - [x] 3a. Exploration and pinned list `data/drugs.toml` (9 labels)
   - [x] 3b. Fetch code `ingest/openfda.py` with ownership checks
-  - [ ] 3c. Run it, inspect snapshot `data/labels/labels.jsonl.gz`
+  - [x] 3c. Run it, inspect snapshot `data/labels/labels.jsonl.gz`
   - [ ] 3d. Unit tests
 - [ ] 4. Chunk by section: tables to text, skip duplicate subsection fields
 - [ ] 5. Schema: migration, indexes, `hybrid_search()`, `rag_reader` / `rag_writer` grants
@@ -39,6 +39,11 @@ idempotent; the same tests pass on the local container and on Supabase.
 
 ## Open questions
 
+- **Owner labels have no NDA number:** openFDA's `openfda` block is absent, so
+  `application_number` is empty in the snapshot. Add NDA numbers to `drugs.toml` if citations need
+  them. (Step 4 or Phase 2)
+- **Bulleted summaries at section start:** e.g. Wegovy section 5 opens with '• Acute Pancreatitis :'
+  bullets before the full text. Check whether this is the Highlights summary repeated. (Step 4)
 - **Tables:** dose schedules live in `*_table` HTML fields; convert to text rows. (Step 4)
 - **Duplicate fields:** top-level sections already contain subsection fields (e.g. section 12
   contains 12.1-12.3). Index top-level only. (Step 4)
